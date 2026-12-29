@@ -85,7 +85,7 @@ NAV = """<header class="site"><div class="wrap">
 </div></header>"""
 
 FOOTER = """<footer class="site"><div class="wrap">
-<div class="mir"><b>Это зеркало.</b> Рабочая страница-источник: <a href="{src}">{src_label}</a> (Buildin). При расхождении текстов источник приоритетен. Синхронизация: {sync}.</div>
+<div class="mir"><b>Это зеркало.</b> Рабочая страница-источник: <a href="{src}">{src_label}</a>. При расхождении текстов источник приоритетен. Синхронизация: {sync}.</div>
 <div><a href="https://forgamedev.ru">forgamedev.ru</a> · <a href="https://t.me/forgamedevru">t.me/forgamedevru</a> · Организация развития видеоигровой индустрии (РВИ)</div>
 </div></footer>
 <a class="top-link" href="#top" aria-label="Наверх">↑</a>"""
