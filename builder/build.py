@@ -2,7 +2,7 @@
 """Генератор зеркала РВИ: Buildin -> статический сайт (HTML + md)."""
 import os, re, html
 
-SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
+SITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 SOURCE_ORG = "https://buildin.ai/forgamedev/share/ecdecde8-f436-4664-9f56-57587869c5de"
 SOURCE_FAQ = "https://buildin.ai/forgamedev/share/2aa46952-2c2d-4b1e-a7b6-aa2afa72d3b3"
@@ -179,6 +179,7 @@ def fcards(items, quote_card=False):
     return "\n".join(out)
 
 body = f"""
+<div class="callout"><b>Публичная информация.</b> Это дополнительные подробности в продолжение информации, опубликованной на <a href="https://forgamedev.ru">forgamedev.ru</a> и других ресурсах: ответы на вопросы (<a href="/faq/">FAQ по вопросам участия в РВИ</a>) и другое.</div>
 <p class="kick">Организация развития видеоигровой индустрии</p>
 <h1>Организация РВИ</h1>
 <p class="lead">Первая в России профильная ассоциация видеоигровых разработчиков: более 400 представителей рынка — разработчики, издатели, инвесторы, образовательные и технологические компании, отраслевые эксперты.</p>
@@ -225,6 +226,21 @@ body = f"""
 <div class="mini">{''.join(f'<div class="m"><img src="assets/img/{i}.jpg" alt="{esc(t)}" loading="lazy"><b>{esc(t)}</b><br>{esc(d)}</div>' for i,t,d in friends)}</div>
 
 <div class="callout">Есть вопросы об участии? Смотрите <a href="/faq/">FAQ по вопросам участия в РВИ</a> или пишите в <a href="https://bot.forgamedev.ru">ТГ-бот @forgamedev_bot</a>.</div>
+
+<h2>Материалы РВИ</h2>
+<p><b><a href="https://buildin.ai/forgamedev/share/fb2d8479-9c8c-4d28-8f11-b83a4c450027">Отчёты о проделанной работе</a>.</b> Открытость и прозрачность — одни из ключевых принципов работы РВИ. По мере развития организации растут масштаб её проектов, число партнёров и направлений деятельности. Поэтому для нас важно регулярно рассказывать о проделанной работе, достигнутых результатах и задачах, которые ещё предстоит решить.</p>
+<ul class="clean">
+<li><a href="https://buildin.ai/forgamedev/share/3794d5d7-049c-4366-a659-e2c63ca25646">RGDBook (Russian GameDev Book) или «Красная книга разработчика»</a></li>
+<li><a href="https://buildin.ai/forgamedev/share/08d4f8fb-1e74-4865-8712-ce43647eae2f">Пятилетняя дорожная карта развития видеоигровой индустрии (ПДК РВИ)</a></li>
+<li><a href="https://buildin.ai/forgamedev/share/3787979c-d468-4ec1-b7fc-8c504e4fa8a4">Стратегия развития видеоигровой индустрии в России</a></li>
+<li><a href="https://buildin.ai/forgamedev/share/c8b67938-9d8b-46df-8e62-ce2d23ff9deb">Исследования</a></li>
+<li><a href="https://buildin.ai/forgamedev/share/483ba425-4b7e-463d-9d8b-c4ae4321386b">Карта рынка видеоигровой индустрии России</a></li>
+<li><a href="https://buildin.ai/forgamedev/share/9b8ec5c5-3d6f-4f9e-a1ee-21eea145533b">Зелёные страницы</a></li>
+<li><a href="https://buildin.ai/forgamedev/share/f062cb12-4ecf-4025-9c59-fcc6ea97e9be">Проекты и инициативы</a></li>
+<li><a href="https://buildin.ai/forgamedev/share/ebc7d873-76a7-4e12-8fa6-317691cddfbe">Инвесторы и гранты на видеоигровую разработку (GameDev) + льготы в РФ</a></li>
+<li><a href="https://buildin.ai/forgamedev/share/92f15feb-e404-4960-84f6-cc7bec61323d">ЭПИК-strategy РВИ</a></li>
+<li><a href="https://buildin.ai/forgamedev/share/e25ce7fd-70af-41f7-99fd-1c84d98a8a82">Календарь игровых событий в России и мире</a></li>
+</ul>
 """
 
 page("", "Организация РВИ — Организация развития видеоигровой индустрии",
