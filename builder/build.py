@@ -38,7 +38,7 @@ ul.clean{list-style:none}ul.clean li{margin:0 0 11px;padding-left:18px;position:
 ul.clean li::before{content:"—";position:absolute;left:0;color:var(--acc)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:18px}
 .card{background:var(--card);border-radius:10px;overflow:hidden;display:flex;align-items:flex-start;gap:12px;padding:12px}
-.card img{width:64px;height:64px;object-fit:cover;border-radius:50%;flex-shrink:0}
+.card img{width:64px;height:64px;object-fit:cover;object-position:50% 18%;border-radius:50%;flex-shrink:0}
 .card .pad{padding:0;min-width:0}
 .card .nm{font-weight:700;font-size:14.5px;margin-bottom:2px}
 .card .rl{font-size:12.5px;color:var(--mut);line-height:1.45}
@@ -128,9 +128,9 @@ board = [
  ("lukyanov","Роман Лукьянов","управляющий партнёр Semenov&Pevzner"),
  (None,"Дмитрий Фокин","генеральный директор CarX Technologies"),
  ("nuhu","Хишам Нуху","международный эксперт по видеоиграм"),
- (None,"Данила Каменев","Head of Publishing Indie Go, со-основатель Fatpony, создатель «Стимиздата»"),
+ ("kamenyev","Данила Каменев","Head of Publishing Indie Go, со-основатель Fatpony, создатель «Стимиздата»"),
  (None,"Ян Янкелойць","директор по развитию бизнеса Overmobile"),
- (None,"Александр Компанец","геймдизайнер и продюсер (ATOM TEAM, Owlcat Games)"),
+ ("kompanets","Александр Компанец","геймдизайнер и продюсер (ATOM TEAM, Owlcat Games)"),
 ]
 friends = [
  ("indiego","Indie GO","Сообщество независимых разработчиков игр: обмен опытом, помощь в поиске спонсоров и паблишеров."),
