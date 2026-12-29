@@ -76,7 +76,7 @@ def head(title, desc, canon, extra=""):
 <link rel="stylesheet" href="{'..%2F' if '/faq' in canon else ''}style.css">{extra}"""
 
 NAV = """<header class="site"><div class="wrap">
-<div class="logo">РВИ<span>.</span>зеркало</div>
+<div class="logo">РВИ</div>
 <nav class="top">
 <a href="/">Организация</a><a href="/faq/">FAQ</a><a href="https://forgamedev.ru">Сайт РВИ</a><a href="https://t.me/forgamedevru">Telegram</a>
 </nav>
@@ -243,7 +243,7 @@ body = f"""
 </ul>
 """
 
-page("", "Организация РВИ — Организация развития видеоигровой индустрии",
+page("", "Организация РВИ",
      "РВИ — первая в России ассоциация видеоигровых разработчиков: 400+ участников, Стратегия развития индустрии до 2035 года, исследование «Гейминг в России 2026», Красная книга разработчика.",
      body, SOURCE_ORG, "Организация РВИ (Buildin)", "черновик-тест")
 
@@ -267,7 +267,7 @@ faq_body = f"""
 </div>
 <div class="callout">Остались вопросы — пишите в <a href="https://bot.forgamedev.ru">ТГ-бот @forgamedev_bot</a>.</div>
 """
-page("faq/index.html", "FAQ по вопросам участия в РВИ — зеркало",
+page("faq/index.html", "FAQ по вопросам участия в РВИ",
      "Ответы на частые вопросы о членстве в РВИ: юрлица, членство, учредители, взносы.",
      faq_body, SOURCE_FAQ, "FAQ (Buildin)", "черновик-тест")
 
