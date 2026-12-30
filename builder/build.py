@@ -48,6 +48,12 @@ ul.clean li::before{content:"—";position:absolute;left:0;color:var(--acc)}
 .mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
 .mini .m{background:var(--card);border-radius:10px;padding:12px;text-align:center;font-size:13px;color:#cfcfcf}
 .mini .m img{max-width:120px;max-height:64px;object-fit:contain;margin:0 auto 8px;display:block;filter:brightness(1.05)}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:16px}
+.mat{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:filter .15s}
+.mat:hover{filter:brightness(1.15)}
+.mat img{width:100%;height:96px;object-fit:cover;display:block}
+.mat .em{width:100%;height:96px;display:flex;align-items:center;justify-content:center;font-size:38px;background:var(--bg2)}
+.mat span{padding:10px 12px 12px;font-size:13px;line-height:1.4;color:var(--tx);font-weight:600}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
 .kpi .k{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
 .kpi .n{font-size:30px;font-weight:800;color:var(--acc);line-height:1.1}
@@ -132,8 +138,25 @@ board = [
  (None,"Ян Янкелойць","директор по развитию бизнеса Overmobile"),
  ("kompanets","Александр Компанец","геймдизайнер и продюсер (ATOM TEAM, Owlcat Games)"),
 ]
-friends = [
- ("indiego","Indie GO","Сообщество независимых разработчиков игр: обмен опытом, помощь в поиске спонсоров и паблишеров."),
+materials = [
+ ("rgdbook", None, "RGDBook (Russian GameDev Book) или «Красная книга разработчика»", "https://buildin.ai/forgamedev/share/3794d5d7-049c-4366-a659-e2c63ca25646"),
+ ("pdk", "🗺️", "Пятилетняя дорожная карта развития видеоигровой индустрии (ПДК РВИ)", "https://buildin.ai/forgamedev/share/08d4f8fb-1e74-4865-8712-ce43647eae2f"),
+ ("strategy", "🚩", "Стратегия развития видеоигровой индустрии в России", "https://buildin.ai/forgamedev/share/3787979c-d468-4ec1-b7fc-8c504e4fa8a4"),
+ ("research", "📊", "Исследования", "https://buildin.ai/forgamedev/share/c8b67938-9d8b-46df-8e62-ce2d23ff9deb"),
+ ("marketmap", None, "Карта рынка видеоигровой индустрии России", "https://buildin.ai/forgamedev/share/483ba425-4b7e-463d-9d8b-c4ae4321386b"),
+ ("greenpages", "📗", "Зелёные страницы", "https://buildin.ai/forgamedev/share/9b8ec5c5-3d6f-4f9e-a1ee-21eea145533b"),
+ ("projects", None, "Проекты и инициативы", "https://buildin.ai/forgamedev/share/f062cb12-4ecf-4025-9c59-fcc6ea97e9be"),
+ ("investors", None, "Инвесторы и гранты на видеоигровую разработку (GameDev) + льготы в РФ", "https://buildin.ai/forgamedev/share/ebc7d873-76a7-4e12-8fa6-317691cddfbe"),
+ ("epik", "🧩", "ЭПИК-strategy РВИ", "https://buildin.ai/forgamedev/share/92f15feb-e404-4960-84f6-cc7bec61323d"),
+ ("calendar", "📅", "Календарь игровых событий в России и мире", "https://buildin.ai/forgamedev/share/e25ce7fd-70af-41f7-99fd-1c84d98a8a82"),
+]
+def materials_cards():
+    out=[]
+    for slug, emoji, title, url in materials:
+        visual = (f'<img src="assets/img/{slug}.jpg" alt="{esc(title)}" loading="lazy">' if slug and not emoji else f'<div class="em">{emoji}</div>')
+        out.append(f'<a class="mat" href="{url}">{visual}<span>{esc(title)}</span></a>')
+    return "\n".join(out)
+friends = [ ("indiego","Indie GO","Сообщество независимых разработчиков игр: обмен опытом, помощь в поиске спонсоров и паблишеров."),
  ("port","PORT","Флагманский проект фонда «Креспектива»: связывает разработчиков, инвесторов, образование и студентов (Калининград)."),
  ("igrotick","Игроточка","Чат для представителей индустрии видеоигр, работающих или ведущих бизнес в России."),
  ("soyuzlit","Союз литераторов России","Общероссийская общественная организация профессиональных литераторов."),
@@ -230,18 +253,8 @@ body = f"""
 
 <h2>Материалы РВИ</h2>
 <p><b><a href="https://buildin.ai/forgamedev/share/fb2d8479-9c8c-4d28-8f11-b83a4c450027">Отчёты о проделанной работе</a>.</b> Открытость и прозрачность — одни из ключевых принципов работы РВИ. По мере развития организации растут масштаб её проектов, число партнёров и направлений деятельности. Поэтому для нас важно регулярно рассказывать о проделанной работе, достигнутых результатах и задачах, которые ещё предстоит решить.</p>
-<ul class="clean">
-<li><a href="https://buildin.ai/forgamedev/share/3794d5d7-049c-4366-a659-e2c63ca25646">RGDBook (Russian GameDev Book) или «Красная книга разработчика»</a></li>
-<li><a href="https://buildin.ai/forgamedev/share/08d4f8fb-1e74-4865-8712-ce43647eae2f">Пятилетняя дорожная карта развития видеоигровой индустрии (ПДК РВИ)</a></li>
-<li><a href="https://buildin.ai/forgamedev/share/3787979c-d468-4ec1-b7fc-8c504e4fa8a4">Стратегия развития видеоигровой индустрии в России</a></li>
-<li><a href="https://buildin.ai/forgamedev/share/c8b67938-9d8b-46df-8e62-ce2d23ff9deb">Исследования</a></li>
-<li><a href="https://buildin.ai/forgamedev/share/483ba425-4b7e-463d-9d8b-c4ae4321386b">Карта рынка видеоигровой индустрии России</a></li>
-<li><a href="https://buildin.ai/forgamedev/share/9b8ec5c5-3d6f-4f9e-a1ee-21eea145533b">Зелёные страницы</a></li>
-<li><a href="https://buildin.ai/forgamedev/share/f062cb12-4ecf-4025-9c59-fcc6ea97e9be">Проекты и инициативы</a></li>
-<li><a href="https://buildin.ai/forgamedev/share/ebc7d873-76a7-4e12-8fa6-317691cddfbe">Инвесторы и гранты на видеоигровую разработку (GameDev) + льготы в РФ</a></li>
-<li><a href="https://buildin.ai/forgamedev/share/92f15feb-e404-4960-84f6-cc7bec61323d">ЭПИК-strategy РВИ</a></li>
-<li><a href="https://buildin.ai/forgamedev/share/e25ce7fd-70af-41f7-99fd-1c84d98a8a82">Календарь игровых событий в России и мире</a></li>
-</ul>
+<p>Обложки страниц-источников: <a href="https://buildin.ai/forgamedev/share/fb2d8479-9c8c-4d28-8f11-b83a4c450027">Отчёты о проделанной работе</a>.</p>
+<div class="mats">{materials_cards()}</div>
 """
 
 page("", "Организация РВИ",
